@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farbwelten · Lokaler Vergleich</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { display: flex; height: 100dvh; flex-direction: column; font-family: system-ui, sans-serif; background: #fffdf9; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .preview-controls { position: fixed; z-index: 100; bottom: 1rem; left: 1rem; width: min(22rem, calc(100vw - 2rem)); color: #3b312c; font-size: .84rem; }
+    .preview-controls button { min-height: 44px; padding: .45rem .7rem; border: 1px solid #bcaaa1; border-radius: .3rem; background: #fffdf9; color: inherit; cursor: pointer; font: inherit; text-align: left; }
+    .preview-controls button:focus-visible { outline: 3px solid #ad6956; outline-offset: 2px; }
+    #preview-toggle { display: flex; width: 100%; align-items: center; gap: .5rem; box-shadow: 0 3px 18px #3b312c19; }
+    #preview-toggle strong { white-space: nowrap; }
+    #preview-toggle::after { width: .45rem; height: .45rem; flex: none; margin-left: auto; border: solid currentColor; border-width: 1px 1px 0 0; content: ''; transform: rotate(-45deg); }
+    #preview-toggle[aria-expanded="true"]::after { transform: rotate(135deg); }
+    #preview-options { position: absolute; right: 0; bottom: calc(100% + .45rem); left: 0; max-height: min(75dvh, calc(100dvh - 5rem)); padding: .65rem; overflow: auto; border: 1px solid #bcaaa1; border-radius: .35rem; background: #fffdf9; box-shadow: 0 3px 18px #3b312c19; }
+    .variant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .33rem; }
+    .variant-grid button[aria-pressed="true"] { border-color: #674c41; background: #674c41; color: #fff; }
+    #description { min-height: 2.7em; margin: .65rem .15rem 0; line-height: 1.35; }
+    .swatch { width: 1.5rem; height: .85rem; flex: none; border: 1px solid #bcaaa1; border-radius: 2px; }
+    @media (max-width: 719px) {
+      iframe { min-height: 0; flex: 1; }
+      .preview-controls { position: relative; bottom: auto; left: auto; width: 100%; padding: .25rem .5rem max(.25rem, env(safe-area-inset-bottom)); border-top: 1px solid #bcaaa1; background: #fffdf9; }
+      #preview-toggle { border-color: transparent; box-shadow: none; }
+      #preview-options { inset-inline: .5rem; }
+    }
+    body.capture .preview-controls { display: none; }
+  </style>
+  <script type="module" crossorigin src="../assets/colorPreview-DsLYy1rF.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-CSRv37U6.js">
+  <meta name="robots" content="noindex, nofollow" />
+  </head>
+<body>
+  <iframe id="site" src="../" title="Aktuelle Website in lokaler Hintergrundvorschau"></iframe>
+  <aside class="preview-controls" aria-label="Lokaler Farbvergleich">
+    <button type="button" id="preview-toggle" aria-expanded="true" aria-controls="preview-options">
+      <span class="swatch" aria-hidden="true"></span><strong>Farbwelt</strong><span id="selected-label"></span>
+    </button>
+    <div id="preview-options">
+      <div class="variant-grid" role="group" aria-label="Farbwelt auswählen">
+        <button type="button" data-variant="original">Original</button>
+        <button type="button" data-variant="a">A · Off-White</button>
+        <button type="button" data-variant="b">B · Verlauf</button>
+        <button type="button" data-variant="c">C · Leinen</button>
+        <button type="button" data-variant="d">D · Salbei</button>
+        <button type="button" data-variant="e">E · Hafer &amp; Ocker</button>
+        <button type="button" data-variant="f">F · Eukalyptus &amp; Stein</button>
+        <button type="button" data-variant="g">G · Taupe &amp; Pflaume</button>
+      </div>
+      <p id="description" aria-live="polite"></p>
+    </div>
+  </aside>
+</body>
+</html>
